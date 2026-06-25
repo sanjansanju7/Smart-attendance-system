@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Reports — SmartAttend</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-icon">⬡</span><span class="logo-text">SmartAttend</span></div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">              <span class="nav-icon">◈</span> Dashboard</a>
+      <a href="mark-attendance.html" class="nav-link">    <span class="nav-icon">◉</span> Mark Attendance</a>
+      <a href="students.html" class="nav-link">           <span class="nav-icon">◎</span> Students</a>
+      <a href="reports.html" class="nav-link active">     <span class="nav-icon">◆</span> Reports</a>
+      <a href="settings.html" class="nav-link">           <span class="nav-icon">◇</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info"><div class="user-avatar">A</div><div><div class="user-name">Admin</div><div class="user-role">Super Admin</div></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Attendance Reports</h1>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-outline" id="exportCsvBtn">↓ Export CSV</button>
+        <button class="btn-primary" id="exportPdfBtn">↓ Export PDF</button>
+      </div>
+    </header>
+
+    <div class="filter-bar">
+      <input type="date" class="input-field" id="fromDate"/>
+      <input type="date" class="input-field" id="toDate"/>
+      <select class="select-field" id="classFilter">
+        <option value="">All Classes</option>
+        <option value="CSE-A">CSE-A</option>
+        <option value="CSE-B">CSE-B</option>
+        <option value="ECE-A">ECE-A</option>
+        <option value="MECH-A">MECH-A</option>
+      </select>
+      <select class="select-field" id="statusFilter">
+        <option value="">All Status</option>
+        <option value="present">Present</option>
+        <option value="absent">Absent</option>
+        <option value="late">Late</option>
+      </select>
+      <button class="btn-primary" id="applyFilter">Apply Filter</button>
+    </div>
+
+    <!-- Summary Cards -->
+    <section class="stats-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div class="stat-card stat-card--green">
+        <div class="stat-label">Total Present</div>
+        <div class="stat-value" id="rPresent">—</div>
+      </div>
+      <div class="stat-card stat-card--red">
+        <div class="stat-label">Total Absent</div>
+        <div class="stat-value" id="rAbsent">—</div>
+      </div>
+      <div class="stat-card stat-card--yellow">
+        <div class="stat-label">Attendance Rate</div>
+        <div class="stat-value" id="rRate">—</div>
+      </div>
+    </section>
+
+    <div class="card">
+      <table class="table" id="reportTable">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Roll No</th>
+            <th>Student Name</th>
+            <th>Class</th>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Marked By</th>
+          </tr>
+        </thead>
+        <tbody id="reportBody">
+          <tr><td colspan="7" class="empty-row">Select filters and click Apply</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

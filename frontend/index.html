@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartAttend — Intelligent Attendance System</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <span class="logo-icon">⬡</span>
+      <span class="logo-text">SmartAttend</span>
+    </div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link active" data-page="dashboard">
+        <span class="nav-icon">◈</span> Dashboard
+      </a>
+      <a href="mark-attendance.html" class="nav-link" data-page="mark">
+        <span class="nav-icon">◉</span> Mark Attendance
+      </a>
+      <a href="students.html" class="nav-link" data-page="students">
+        <span class="nav-icon">◎</span> Students
+      </a>
+      <a href="reports.html" class="nav-link" data-page="reports">
+        <span class="nav-icon">◆</span> Reports
+      </a>
+      <a href="settings.html" class="nav-link" data-page="settings">
+        <span class="nav-icon">◇</span> Settings
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar">A</div>
+        <div>
+          <div class="user-name">Admin</div>
+          <div class="user-role">Super Admin</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Dashboard</h1>
+        <span class="date-badge" id="currentDate"></span>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-primary" onclick="window.location='mark-attendance.html'">+ Mark Attendance</button>
+      </div>
+    </header>
+
+    <!-- Stats Grid -->
+    <section class="stats-grid">
+      <div class="stat-card stat-card--green">
+        <div class="stat-label">Present Today</div>
+        <div class="stat-value" id="presentCount">—</div>
+        <div class="stat-sub">students checked in</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:72%"></div></div>
+      </div>
+      <div class="stat-card stat-card--red">
+        <div class="stat-label">Absent Today</div>
+        <div class="stat-value" id="absentCount">—</div>
+        <div class="stat-sub">students missing</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:28%"></div></div>
+      </div>
+      <div class="stat-card stat-card--blue">
+        <div class="stat-label">Total Students</div>
+        <div class="stat-value" id="totalCount">—</div>
+        <div class="stat-sub">enrolled</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:100%"></div></div>
+      </div>
+      <div class="stat-card stat-card--yellow">
+        <div class="stat-label">Avg Attendance</div>
+        <div class="stat-value" id="avgAttendance">—</div>
+        <div class="stat-sub">this month</div>
+        <div class="stat-bar"><div class="stat-bar-fill" style="width:84%"></div></div>
+      </div>
+    </section>
+
+    <!-- Attendance Chart + Recent -->
+    <section class="content-row">
+      <div class="card chart-card">
+        <div class="card-header">
+          <h2>Weekly Attendance</h2>
+          <select class="select-mini" id="weekFilter">
+            <option>This Week</option>
+            <option>Last Week</option>
+          </select>
+        </div>
+        <canvas id="attendanceChart" width="500" height="220"></canvas>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Recent Activity</h2>
+          <a href="reports.html" class="link-sm">View all →</a>
+        </div>
+        <ul class="activity-list" id="activityList">
+          <li class="activity-item">
+            <span class="activity-dot green"></span>
+            <div class="activity-info">
+              <span class="activity-name">Loading...</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Low Attendance Alerts -->
+    <section class="card alert-card">
+      <div class="card-header">
+        <h2>⚠ Low Attendance Alerts</h2>
+        <span class="badge-red" id="alertCount">0</span>
+      </div>
+      <table class="table" id="alertTable">
+        <thead>
+          <tr>
+            <th>Student</th><th>Roll No</th><th>Attendance %</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="alertBody">
+          <tr><td colspan="4" class="empty-row">Fetching data...</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

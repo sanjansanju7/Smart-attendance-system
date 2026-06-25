@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mark Attendance — SmartAttend</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-icon">⬡</span><span class="logo-text">SmartAttend</span></div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">              <span class="nav-icon">◈</span> Dashboard</a>
+      <a href="mark-attendance.html" class="nav-link active"><span class="nav-icon">◉</span> Mark Attendance</a>
+      <a href="students.html" class="nav-link">           <span class="nav-icon">◎</span> Students</a>
+      <a href="reports.html" class="nav-link">            <span class="nav-icon">◆</span> Reports</a>
+      <a href="settings.html" class="nav-link">           <span class="nav-icon">◇</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info"><div class="user-avatar">A</div><div><div class="user-name">Admin</div><div class="user-role">Super Admin</div></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Mark Attendance</h1>
+        <span class="date-badge" id="currentDate"></span>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-outline" id="selectAll">Select All Present</button>
+        <button class="btn-primary" id="submitBtn">Submit Attendance</button>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <div class="filter-bar">
+      <select class="select-field" id="classFilter">
+        <option value="">All Classes</option>
+        <option value="CSE-A">CSE-A</option>
+        <option value="CSE-B">CSE-B</option>
+        <option value="ECE-A">ECE-A</option>
+        <option value="MECH-A">MECH-A</option>
+      </select>
+      <input type="date" class="input-field" id="dateField"/>
+      <select class="select-field" id="subjectFilter">
+        <option value="">All Subjects</option>
+        <option value="Math">Mathematics</option>
+        <option value="Physics">Physics</option>
+        <option value="CS">Computer Science</option>
+        <option value="English">English</option>
+      </select>
+      <input type="text" class="input-field" placeholder="🔍 Search student..." id="searchInput"/>
+    </div>
+
+    <!-- Quick Stats Bar -->
+    <div class="quick-stats">
+      <span>Total: <b id="qTotal">0</b></span>
+      <span class="dot-green">Present: <b id="qPresent">0</b></span>
+      <span class="dot-red">Absent: <b id="qAbsent">0</b></span>
+      <span class="dot-yellow">Not Marked: <b id="qUnmarked">0</b></span>
+    </div>
+
+    <!-- Attendance Grid -->
+    <div class="card">
+      <table class="table attendance-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Roll No</th>
+            <th>Student Name</th>
+            <th>Class</th>
+            <th>Present</th>
+            <th>Absent</th>
+            <th>Late</th>
+            <th>Remarks</th>
+          </tr>
+        </thead>
+        <tbody id="attendanceBody">
+          <tr><td colspan="8" class="empty-row">Loading students...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Success Toast -->
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/mark-attendance.js"></script>
+</body>
+</html>

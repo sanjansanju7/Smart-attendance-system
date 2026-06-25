@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Settings — SmartAttend</title>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="logo"><span class="logo-icon">⬡</span><span class="logo-text">SmartAttend</span></div>
+    <nav class="nav">
+      <a href="index.html" class="nav-link">              <span class="nav-icon">◈</span> Dashboard</a>
+      <a href="mark-attendance.html" class="nav-link">    <span class="nav-icon">◉</span> Mark Attendance</a>
+      <a href="students.html" class="nav-link">           <span class="nav-icon">◎</span> Students</a>
+      <a href="reports.html" class="nav-link">            <span class="nav-icon">◆</span> Reports</a>
+      <a href="settings.html" class="nav-link active">    <span class="nav-icon">◇</span> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info"><div class="user-avatar">A</div><div><div class="user-name">Admin</div><div class="user-role">Super Admin</div></div></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="topbar-left"><h1 class="page-title">Settings</h1></div>
+      <div class="topbar-right"><button class="btn-primary" id="saveSettings">Save Changes</button></div>
+    </header>
+
+    <div class="settings-grid">
+      <div class="card settings-card">
+        <h2 class="settings-section-title">🏫 Institution Info</h2>
+        <div class="form-group">
+          <label>Institution Name</label>
+          <input type="text" class="input-field" id="s_institution" value="Global Tech University"/>
+        </div>
+        <div class="form-group">
+          <label>Admin Email</label>
+          <input type="email" class="input-field" id="s_email" value="admin@gtu.edu"/>
+        </div>
+        <div class="form-group">
+          <label>Academic Year</label>
+          <input type="text" class="input-field" id="s_year" value="2025–2026"/>
+        </div>
+      </div>
+
+      <div class="card settings-card">
+        <h2 class="settings-section-title">⚙ Attendance Rules</h2>
+        <div class="form-group">
+          <label>Minimum Attendance % (Alert Threshold)</label>
+          <input type="number" class="input-field" id="s_threshold" value="75" min="0" max="100"/>
+        </div>
+        <div class="form-group">
+          <label>Working Days Per Week</label>
+          <input type="number" class="input-field" id="s_workdays" value="5" min="1" max="7"/>
+        </div>
+        <div class="form-group">
+          <label>Late Grace Period (minutes)</label>
+          <input type="number" class="input-field" id="s_grace" value="10" min="0"/>
+        </div>
+      </div>
+
+      <div class="card settings-card">
+        <h2 class="settings-section-title">🔔 Notifications</h2>
+        <div class="toggle-row">
+          <span>Email alerts for low attendance</span>
+          <label class="toggle"><input type="checkbox" id="s_emailAlert" checked/><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span>SMS notifications</span>
+          <label class="toggle"><input type="checkbox" id="s_smsAlert"/><span class="slider"></span></label>
+        </div>
+        <div class="toggle-row">
+          <span>Daily summary report</span>
+          <label class="toggle"><input type="checkbox" id="s_daily" checked/><span class="slider"></span></label>
+        </div>
+      </div>
+
+      <div class="card settings-card">
+        <h2 class="settings-section-title">🔒 Security</h2>
+        <div class="form-group">
+          <label>Current Password</label>
+          <input type="password" class="input-field" placeholder="••••••••"/>
+        </div>
+        <div class="form-group">
+          <label>New Password</label>
+          <input type="password" class="input-field" placeholder="••••••••"/>
+        </div>
+        <div class="form-group">
+          <label>Confirm New Password</label>
+          <input type="password" class="input-field" placeholder="••••••••"/>
+        </div>
+        <button class="btn-outline" style="margin-top:8px">Update Password</button>
+      </div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>
